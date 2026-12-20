@@ -1,0 +1,13 @@
+# החרגת תיקיית הסקילים וכלי סוכנים מהעלאה ל-GitHub
+סקלים/
+סקילים/
+.agent/
+.agents/
+.claude/
+.cursor/
+
+# קבצים זמניים ותלויות בדיקה
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
