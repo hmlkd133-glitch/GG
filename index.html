@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Heebo:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body id="top">
   <!-- פס התקדמות גלילה עדין בראש המסך (נעצר אוטומטית ב-reduced motion) -->
@@ -221,6 +221,16 @@
             <p class="card-text">
               התמודדות עם חרדות, דיכאון וקושי רגשי, ביטחון עצמי, מיומנויות חברתיות וויסות רגשי – וכן טיפול בקשב וריכוז ללא תרופות, אסטרטגיות למידה וליווי בשינוי מסגרת חינוכית.
             </p>
+            <div class="card-footer">
+              <button type="button" class="btn-more" data-service-open="youth" aria-haspopup="dialog">
+                <span>מידע נוסף</span>
+                <span class="visually-hidden"> על ילדים ונוער – רגשי, קשב ולמידה</span>
+                <svg class="btn-more-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+            </div>
           </li>
 
           <li class="card reveal">
@@ -236,6 +246,16 @@
             <p class="card-text">
               הדרכה פרטנית, וגם במקביל לטיפול בילד, כדי לתת כלים מעשיים להתמודדות בבית, בקשיי קשב ולמידה ובליווי בשינוי מסגרת חינוכית.
             </p>
+            <div class="card-footer">
+              <button type="button" class="btn-more" data-service-open="parents" aria-haspopup="dialog">
+                <span>מידע נוסף</span>
+                <span class="visually-hidden"> על הדרכת הורים</span>
+                <svg class="btn-more-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+            </div>
           </li>
 
           <li class="card reveal">
@@ -249,6 +269,16 @@
             <p class="card-text">
               טיפול בילדים ובנוער עם מוגבלויות, אתגרי התנהגות ותפקוד חריגים ומורכבויות רגשיות קשות – בסבלנות, בעקביות ובכבוד.
             </p>
+            <div class="card-footer">
+              <button type="button" class="btn-more" data-service-open="complex" aria-haspopup="dialog">
+                <span>מידע נוסף</span>
+                <span class="visually-hidden"> על מקרים מורכבים ומוגבלויות</span>
+                <svg class="btn-more-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+            </div>
           </li>
 
           <li class="card reveal">
@@ -261,6 +291,16 @@
             <p class="card-text">
               מרחב דיסקרטי, מכבד ובגובה העיניים להתמודדות עם דיכאון וקושי רגשי, הרגלים, חסמים ואתגרי תפקוד יומיומי ואינטימי.
             </p>
+            <div class="card-footer">
+              <button type="button" class="btn-more" data-service-open="adults" aria-haspopup="dialog">
+                <span>מידע נוסף</span>
+                <span class="visually-hidden"> על טיפול וליווי אישי לבוגרים</span>
+                <svg class="btn-more-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+            </div>
           </li>
         </ul>
       </div>
@@ -635,6 +675,40 @@
       <span>עצור הקראה</span>
     </button>
   </aside>
+
+  <!-- חלון העמקה ייעודי לתחומי העיסוק (ללא אנימציות גלילה בפנים לנוחות קריאה מלאה) -->
+  <dialog id="dialog-service" class="legal-dialog service-modal" aria-labelledby="service-modal-title" aria-modal="true" closedby="any">
+    <div class="dialog-header service-modal-header">
+      <div class="service-modal-heading">
+        <p id="service-modal-eyebrow" class="service-modal-eyebrow">תחום עיסוק</p>
+        <h1 id="service-modal-title" class="dialog-title">מידע נוסף</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="סגור חלון מידע נוסף" autofocus>✕</button>
+      </form>
+    </div>
+
+    <div id="service-modal-body" class="dialog-body service-modal-body" tabindex="0">
+      <div id="service-modal-intro" class="service-modal-intro"></div>
+
+      <section class="service-modal-section" aria-labelledby="service-highlights-title">
+        <h2 id="service-highlights-title">למי זה מתאים ומה כולל התהליך</h2>
+        <ul id="service-modal-points" class="service-modal-points"></ul>
+      </section>
+
+      <section class="service-modal-section service-modal-faq" aria-labelledby="service-faq-title">
+        <h2 id="service-faq-title">שאלות נפוצות</h2>
+        <div id="service-modal-faq-list" class="qa-list"></div>
+      </section>
+    </div>
+
+    <div class="dialog-footer service-modal-footer">
+      <button type="button" id="service-modal-cta" class="btn btn-cta">לתיאום שיחת היכרות בנושא זה</button>
+      <form method="dialog">
+        <button type="submit" class="btn btn-outline">חזרה לדף</button>
+      </form>
+    </div>
+  </dialog>
 
   <!-- מגירת שאלות ותשובות -->
   <dialog id="dialog-qa" class="legal-dialog qa-drawer" aria-labelledby="dialog-qa-title" closedby="any">

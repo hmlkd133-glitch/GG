@@ -129,6 +129,9 @@ html.a11y-reduced-motion .steps-track-fill {
 
 html.a11y-reduced-motion .btn:hover,
 html.a11y-reduced-motion .btn:active,
+html.a11y-reduced-motion .btn-more:hover,
+html.a11y-reduced-motion .btn-more:active,
+html.a11y-reduced-motion .btn-more:hover .btn-more-arrow,
 html.a11y-reduced-motion .card:hover,
 html.a11y-reduced-motion .card:hover .card-icon,
 html.a11y-reduced-motion .approach-card:hover,
@@ -171,6 +174,9 @@ html.a11y-reduced-motion .qa-fab:active {
 
   .btn:hover,
   .btn:active,
+  .btn-more:hover,
+  .btn-more:active,
+  .btn-more:hover .btn-more-arrow,
   .card:hover,
   .card:hover .card-icon,
   .approach-card:hover,
@@ -903,6 +909,8 @@ html.a11y-high-contrast .trust-band {
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -2253,5 +2261,214 @@ html.a11y-high-contrast .qa-pending-text {
 
   .assessment-highlight {
     flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   כפתור "מידע נוסף" בתחתית כרטיסיות ההתמחות + חלון העמקה ייעודי
+   ========================================================================== */
+.card-footer {
+  margin-block-start: auto;
+  padding-block-start: 1.35rem;
+}
+
+.btn-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(46, 90, 76, 0.35);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.btn-more:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(46, 90, 76, 0.22);
+}
+
+.btn-more:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-more-arrow {
+  flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-more:hover .btn-more-arrow {
+  transform: translateX(-4px);
+}
+
+html.a11y-high-contrast .btn-more {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+html.a11y-high-contrast .btn-more:hover {
+  background-color: var(--color-primary);
+  color: #0B0E0D;
+}
+
+/* חלון העמקה (Modal מרווח וקריא ללא שום אנימציית גלילה פנימית) */
+@keyframes serviceModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes serviceBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+dialog.service-modal {
+  width: min(760px, calc(100vw - 1.5rem));
+  max-height: min(90dvh, 840px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-reduced-motion) dialog.service-modal[open] {
+    animation: serviceModalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  html:not(.a11y-reduced-motion) dialog.service-modal[open]::backdrop {
+    animation: serviceBackdropIn 0.22s ease forwards;
+  }
+}
+
+.service-modal-header {
+  align-items: flex-start;
+  background-color: var(--color-bg);
+}
+
+.service-modal-heading {
+  min-width: 0;
+}
+
+.service-modal-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-accent-cta);
+  margin-block-end: 0.3rem;
+}
+
+html.a11y-high-contrast .service-modal-eyebrow {
+  color: var(--color-accent);
+}
+
+/* חוק ברזל: בתוך חלון המידע הנוסף הכל מוצג ביציבות מלאה ללא אנימציות גלילה */
+.service-modal-body {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.service-modal-body,
+.service-modal-body * {
+  opacity: 1;
+}
+
+.service-modal-intro p {
+  font-size: 1.08rem;
+  line-height: 1.75;
+  margin-block-end: 1rem;
+  color: var(--color-text);
+}
+
+.service-modal-section {
+  margin-block-start: 1.75rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.service-modal-section h2 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-block: 0 0.85rem;
+}
+
+.service-modal-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.service-modal-points li {
+  position: relative;
+  padding-inline-start: 1.45rem;
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.service-modal-points li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.2rem;
+  inset-block-start: 0.62rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.service-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: var(--color-bg);
+}
+
+@media (max-width: 639px) {
+  dialog.service-modal {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .service-modal-body {
+    padding: 1.25rem 1.15rem 1.5rem;
+  }
+
+  .service-modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .service-modal-footer .btn,
+  .service-modal-footer form,
+  .service-modal-footer form .btn {
+    width: 100%;
   }
 }
