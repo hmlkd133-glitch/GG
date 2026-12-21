@@ -755,7 +755,17 @@
     requestAnimationFrame(updateScrollEffects);
   }
 
-  // 4. מונה מספרים רץ (Count-Up) למדדי האמון
+  // 4. מונה מספרים רץ (Count-Up) למדדי האמון – מתאפס ביציאה מלמטה ורץ מחדש בכל ירידה
+  const countRafByEl = new WeakMap();
+
+  function cancelElementCountUp(el) {
+    const id = countRafByEl.get(el);
+    if (id) {
+      cancelAnimationFrame(id);
+      countRafByEl.delete(el);
+    }
+  }
+
   function animateCountUp(el) {
     if (el.dataset.counted === 'true') return;
     const target = parseInt(el.getAttribute('data-count-to') || '0', 10);
@@ -766,6 +776,7 @@
       return;
     }
 
+    cancelElementCountUp(el);
     el.dataset.counted = 'true';
     const duration = 1100;
     const startTime = performance.now();
@@ -773,6 +784,7 @@
     function step(now) {
       if (isMotionReduced()) {
         el.textContent = `${target}${suffix}`;
+        countRafByEl.delete(el);
         return;
       }
       const t = Math.min(1, (now - startTime) / duration);
@@ -781,56 +793,92 @@
       el.textContent = `${current}${suffix}`;
       if (t < 1) {
         const rafId = requestAnimationFrame(step);
+        countRafByEl.set(el, rafId);
         activeCountRafs.push(rafId);
       } else {
         el.textContent = `${target}${suffix}`;
+        countRafByEl.delete(el);
       }
     }
 
     const rafId = requestAnimationFrame(step);
+    countRafByEl.set(el, rafId);
     activeCountRafs.push(rafId);
   }
 
-  if (!isMotionReduced() && 'IntersectionObserver' in window) {
+  let revealObserver = null;
+  let countObserver = null;
+
+  function teardownObservers() {
+    if (revealObserver) {
+      revealObserver.disconnect();
+      revealObserver = null;
+    }
+    if (countObserver) {
+      countObserver.disconnect();
+      countObserver = null;
+    }
+  }
+
+  function setupObservers() {
+    teardownObservers();
+
+    if (isMotionReduced() || !('IntersectionObserver' in window)) {
+      document.documentElement.classList.remove('js-animations-ready');
+      reveals.forEach((el) => el.classList.add('is-visible'));
+      resetMotionState();
+      return;
+    }
+
     document.documentElement.classList.add('js-animations-ready');
-    const revealObserver = new IntersectionObserver(
-      (entries, obs) => {
+
+    // ללא unobserve: בכניסה למסך מוסיף is-visible, וביציאה מתחת לחלק התחתון (גלילה למעלה) מסיר מיד ללא אנימציה
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        if (isMotionReduced()) return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
+          } else if (entry.boundingClientRect.top > 0) {
+            entry.target.classList.remove('is-visible');
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.01 }
     );
     reveals.forEach((el) => revealObserver.observe(el));
 
     if (countUpEls.length > 0) {
-      const countObserver = new IntersectionObserver(
-        (entries, obs) => {
+      countObserver = new IntersectionObserver(
+        (entries) => {
+          if (isMotionReduced()) return;
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               animateCountUp(entry.target);
-              obs.unobserve(entry.target);
+            } else if (entry.boundingClientRect.top > 0) {
+              cancelElementCountUp(entry.target);
+              entry.target.dataset.counted = 'false';
+              const suffix = entry.target.getAttribute('data-count-suffix') || '';
+              entry.target.textContent = `0${suffix}`;
             }
           });
         },
-        { threshold: 0.35 }
+        { threshold: 0.05 }
       );
       countUpEls.forEach((el) => countObserver.observe(el));
     }
-  } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
-    resetMotionState();
   }
+
+  setupObservers();
 
   onMotionPreferenceChanged = () => {
     if (isMotionReduced()) {
+      teardownObservers();
       document.documentElement.classList.remove('js-animations-ready');
       reveals.forEach((el) => el.classList.add('is-visible'));
       resetMotionState();
     } else {
+      setupObservers();
       syncScrollEffects();
     }
   };
