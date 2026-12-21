@@ -832,19 +832,19 @@
 
     document.documentElement.classList.add('js-animations-ready');
 
-    // ללא unobserve: בכניסה למסך מוסיף is-visible, וביציאה מתחת לחלק התחתון (גלילה למעלה) מסיר מיד ללא אנימציה
+    // הפעלה ואיפוס בשני הכיוונים (גלילה למטה ולמעלה) ללא unobserve וללא תנאי כיוון
     revealObserver = new IntersectionObserver(
       (entries) => {
         if (isMotionReduced()) return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-          } else if (entry.boundingClientRect.top > 0) {
+          } else {
             entry.target.classList.remove('is-visible');
           }
         });
       },
-      { threshold: 0.01 }
+      { threshold: 0.12 }
     );
     reveals.forEach((el) => revealObserver.observe(el));
 
@@ -854,8 +854,10 @@
           if (isMotionReduced()) return;
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
+              cancelElementCountUp(entry.target);
+              entry.target.dataset.counted = 'false';
               animateCountUp(entry.target);
-            } else if (entry.boundingClientRect.top > 0) {
+            } else {
               cancelElementCountUp(entry.target);
               entry.target.dataset.counted = 'false';
               const suffix = entry.target.getAttribute('data-count-suffix') || '';
@@ -863,7 +865,7 @@
             }
           });
         },
-        { threshold: 0.05 }
+        { threshold: 0.12 }
       );
       countUpEls.forEach((el) => countObserver.observe(el));
     }
